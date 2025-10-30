@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Digital Lab - Unirse al Ecosistema</title>
+  <meta name="description" content="Únete al ecosistema de partners de Planasa Tech." />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header dinámico -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <section class="section" style="min-height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center; padding: 2rem 0;">
+      <div class="pt-container" style="max-width:550px; width:100%;">
+        <header class="section-head" style="text-align:center; margin-bottom:2rem;">
+          <h1>Unirse al Ecosistema</h1>
+          <p>Completa este breve formulario y te contactaremos lo antes posible.</p>
+        </header>
+
+        <form action="https://formsubmit.co/javier.sanchez@planasa.com" method="POST" class="card glass auth-form" aria-label="Formulario de solicitud">
+          <!-- FormSubmit Configuration -->
+          <input type="hidden" name="_subject" value="Nueva solicitud de unión al ecosistema Planasa Tech">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://planasa.com/gracias">
+
+          <label for="company">Empresa *
+            <input id="company" name="Empresa" type="text" required placeholder="Nombre de tu empresa" />
+          </label>
+
+          <label for="contact-name">Nombre de contacto *
+            <input id="contact-name" name="Nombre" type="text" required placeholder="Tu nombre y apellidos" />
+          </label>
+
+          <label for="contact-email">Correo electrónico *
+            <input id="contact-email" name="Email" type="email" required autocomplete="email" placeholder="tu@empresa.com" />
+          </label>
+
+          <label for="phone">Teléfono *
+            <input id="phone" name="Teléfono" type="tel" required placeholder="+34 600 000 000" />
+          </label>
+
+          <label for="message">Mensaje
+            <textarea id="message" name="Mensaje" rows="4" placeholder="Cuéntanos brevemente sobre tu propuesta o interés en colaborar..."></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Enviar solicitud</button>
+        </form>
+
+        <!-- Información de contacto -->
+        <div class="contact-info" style="margin-top: 2.5rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(80,158,47,0.05) 0%, rgba(80,158,47,0.08) 100%); border-radius: 12px; border: 1px solid rgba(80,158,47,0.15);">
+          <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--brand-362);">¿Prefieres contactarnos directamente?</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.95rem;">
+            <p style="margin: 0;"><strong>Javier Sánchez</strong><br>
+            <span style="color: var(--ink); opacity: 0.8;">Project Manager de Digitalización</span></p>
+            <p style="margin: 0;">
+              📧 <a href="mailto:javier.sanchez@planasa.com" style="color: var(--brand-362); text-decoration: none; font-weight: 500;">javier.sanchez@planasa.com</a>
+            </p>
+            <p style="margin: 0;">
+              📱 <a href="tel:+34667105011" style="color: var(--brand-362); text-decoration: none; font-weight: 500;">+34 667 105 011</a>
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; text-align:center;">
+          <p style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--ink);">
+            ¿Ya eres partner?
+          </p>
+          <a href="../login/login.html" class="ecosystem-link">Iniciar sesión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Fotos y otros son orientativos, creados a través de IA.</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header público
+    fetch('/components/header-public.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+      });
+  </script>
+  <script src="../../script.js"></script>
+</body>
+</html>

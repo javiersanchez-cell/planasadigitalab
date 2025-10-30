@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visión Artificial de Calidad — Planasa Tech</title>
+  <meta name="description" content="Proyecto de visión artificial para inspección de calidad en líneas de selección y clasificación automática." />
+  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header para área de proveedores -->
+  <header class="pt-header sticky" role="banner">
+    <div class="pt-container pt-header-inner">
+      <a href="/index.html" class="pt-brand" aria-label="Planasa Tech, ir al inicio">
+        <img src="/assets/PlanasaDigitalLogo.png" alt="Planasa Tech" loading="eager" />
+      </a>
+
+      <nav class="pt-nav-desktop" aria-label="Navegación principal">
+        <a href="/partners/projectplanner-partner.html" class="pt-nav-link">Project Planner</a>
+        
+        <div class="pt-user">
+          <button id="profile-menu-btn"
+                  class="profile-btn"
+                  aria-label="Abrir menú de perfil"
+                  aria-haspopup="menu"
+                  aria-controls="profile-menu"
+                  aria-expanded="false">
+            <img src="/assets/avatar.png" alt="Perfil" />
+          </button>
+
+          <ul id="profile-menu" class="profile-menu" role="menu" aria-labelledby="profile-menu-btn" hidden>
+            <li role="none"><a role="menuitem" href="/partners/profile/profile.html" tabindex="-1">Ver perfil</a></li>
+            <li role="none"><a role="menuitem" href="#" id="logout-btn" tabindex="-1">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <button id="pt-menu-btn" class="pt-menu-btn" aria-label="Abrir menú" aria-controls="pt-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Drawer móvil -->
+    <nav id="pt-drawer" class="pt-drawer" aria-label="Menú móvil" hidden>
+      <a class="pt-drawer-link" href="/partners/projectplanner-partner.html">Project Planner</a>
+      <a class="pt-drawer-link" href="/partners/profile/profile.html">Ver perfil</a>
+      <a class="pt-drawer-link" href="#" id="logout-btn-mobile">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Descripción del Proyecto -->
+    <section class="section">
+      <div class="pt-container">
+        <div class="card glass project-description">
+          <h2>Descripción del Proyecto</h2>
+          <p>Desarrollo de un sistema de <strong>visión artificial</strong> para <strong>inspección de calidad</strong> en líneas de selección, capaz de detectar defectos visuales y clasificar automáticamente el producto.</p>
+          <p style="margin-top:1rem;line-height:1.7">La solución aplicará modelos de <strong>deep learning</strong> (detección/segmentación) con pipeline de etiquetado, entrenamiento y despliegue en el borde para garantizar <strong>baja latencia</strong> y trazabilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline (acordeón) -->
+    <section class="section roadmap-section">
+      <div class="pt-container">
+        <h2 class="section-title">Timeline del Proyecto</h2>
+        <p class="section-subtitle">Fases y entregables principales</p>
+
+        <div class="roadmap-accordion" id="roadmap-accordion">
+          <!-- Fase 1 -->
+          <details class="roadmap-item completed" open>
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 1</span>
+                <h3 class="roadmap-title">Presentación y Alcance</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Definición de alcance, casos de uso y métricas de calidad (precisión por defecto).</p>
+              <ul class="roadmap-features">
+                <li>Kick-off con equipos QA y Producción</li>
+                <li>Catálogo de defectos y clases</li>
+                <li>Plan de muestreo y etiquetado</li>
+                <li>NDA y gobernanza de datos</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">3 archivos</span>
+                <button class="btn-upload-phase" data-phase="presentacion" disabled title="Proyecto completado - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Fase 2 -->
+          <details class="roadmap-item completed">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 2</span>
+                <h3 class="roadmap-title">PoC de Visión</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Entrenamiento inicial con dataset representativo y evaluación en entorno controlado.</p>
+              <ul class="roadmap-features">
+                <li>Pipeline de etiquetado y QA</li>
+                <li>Primer modelo de detección</li>
+                <li>Métricas base (precisión/recall)</li>
+                <li>Informe de viabilidad</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">4 archivos</span>
+                <button class="btn-upload-phase" data-phase="poc" disabled title="Proyecto completado - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Fase 3 -->
+          <details class="roadmap-item completed">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 3</span>
+                <h3 class="roadmap-title">MVP en Línea</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Despliegue en entorno de producción limitado con integración a PLC/SCADA.</p>
+              <ul class="roadmap-features">
+                <li>Optimización en edge (GPU/accelerators)</li>
+                <li>Alarmas y rechazo automático</li>
+                <li>Panel de métricas de calidad</li>
+                <li>Validación operativa</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">6 archivos</span>
+                <button class="btn-upload-phase" data-phase="mvp" disabled title="Proyecto completado - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Fase 4 -->
+          <details class="roadmap-item completed">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 4</span>
+                <h3 class="roadmap-title">Adjudicación</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Cierre técnico y plan de despliegue ampliado por línea/planta.</p>
+              <ul class="roadmap-features">
+                <li>Evaluación final y ROI esperado</li>
+                <li>Contrato y SLA</li>
+                <li>Roadmap de despliegue</li>
+                <li>Plan de soporte</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">3 archivos</span>
+                <button class="btn-upload-phase" data-phase="adjudicacion" disabled title="Proyecto completado - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentación -->
+    <section class="section">
+      <div class="pt-container">
+        <h2>Documentación del Proyecto</h2>
+        <div class="card glass">
+          <div class="history-head">
+            <h3 id="history-title">Documentos y Recursos</h3>
+            <label>Filtrar por fase
+              <select id="history-phase-filter">
+                <option value="all">Todas las fases</option>
+                <option value="presentacion">Presentación</option>
+                <option value="poc">PoC</option>
+                <option value="mvp">MVP</option>
+                <option value="adjudicacion">Adjudicación</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-wrap" role="region" aria-label="Documentación del proyecto" tabindex="0">
+            <table class="hist-table">
+              <thead>
+                <tr>
+                  <th>Nombre del Documento</th>
+                  <th>Fase</th>
+                  <th>Tamaño</th>
+                  <th>Fecha</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="hist-tbody">
+                <tr class="hist-row" data-phase="presentacion">
+                  <td>📄 Especificación de Defectos.pdf</td>
+                  <td><span class="phase-badge presentacion">Presentación</span></td>
+                  <td>1.1 MB</td>
+                  <td>12 Feb 2025</td>
+                  <td><button class="btn-icon" aria-label="Descargar">↓</button></td>
+                </tr>
+                <tr class="hist-row" data-phase="poc">
+                  <td>📦 Dataset Etiquetado v1.zip</td>
+                  <td><span class="phase-badge poc">PoC</span></td>
+                  <td>220 MB</td>
+                  <td>05 Mar 2025</td>
+                  <td><button class="btn-icon" aria-label="Descargar">↓</button></td>
+                </tr>
+                <tr class="hist-row" data-phase="poc">
+                  <td>🤖 Modelo YOLOv8n.pt</td>
+                  <td><span class="phase-badge poc">PoC</span></td>
+                  <td>23 MB</td>
+                  <td>22 Mar 2025</td>
+                  <td><button class="btn-icon" aria-label="Descargar">↓</button></td>
+                </tr>
+                <tr class="hist-row" data-phase="mvp">
+                  <td>📘 Integración PLC/SCADA.pdf</td>
+                  <td><span class="phase-badge mvp">MVP</span></td>
+                  <td>900 KB</td>
+                  <td>28 Abr 2025</td>
+                  <td><button class="btn-icon" aria-label="Descargar">↓</button></td>
+                </tr>
+                <tr class="hist-row" data-phase="adjudicacion">
+                  <td>📜 Contrato de Despliegue.pdf</td>
+                  <td><span class="phase-badge adjudicacion">Adjudicación</span></td>
+                  <td>1.6 MB</td>
+                  <td>15 Jun 2025</td>
+                  <td><button class="btn-icon" aria-label="Descargar">↓</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>&copy; 2025 Planasa. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="project.js"></script>
+</body>
+</html>

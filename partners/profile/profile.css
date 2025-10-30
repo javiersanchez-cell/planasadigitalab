@@ -1,0 +1,326 @@
+/* ==========================================
+   PERFIL - Estilos específicos del formulario
+   Los estilos globales están en styles.css
+   ========================================== */
+
+/* Tarjeta de información del proveedor */
+.provider-info-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, rgba(80, 158, 47, 0.03) 0%, rgba(80, 158, 47, 0.08) 100%);
+  border: 1px solid rgba(80, 158, 47, 0.2);
+}
+
+.provider-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(80, 158, 47, 0.2);
+}
+
+.provider-info-header h2 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  color: var(--brand-362);
+  margin: 0;
+  font-weight: 700;
+}
+
+.provider-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.5rem;
+}
+
+.provider-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.provider-info-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand-362);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.provider-info-value {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid rgba(80, 158, 47, 0.15);
+}
+
+/* Formulario de perfil */
+.profile-form {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 2rem;
+  max-width: 100%;
+  transition: opacity 0.3s ease;
+  position: relative;
+}
+
+.profile-form input:disabled,
+.profile-form select:disabled,
+.profile-form textarea:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.profile-form input[type="checkbox"]:disabled,
+.profile-form input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Fieldsets */
+.fld {
+  display: grid;
+  gap: 1rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fld-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+}
+
+.fld-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1rem;
+}
+
+/* Legend */
+legend {
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  color: var(--brand-362);
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+/* Labels */
+.profile-form label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Inputs, selects, textareas */
+.profile-form input[type="text"],
+.profile-form input[type="email"],
+.profile-form input[type="tel"],
+.profile-form input[type="password"],
+.profile-form select,
+.profile-form textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid #d0e4d8;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.profile-form textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+.profile-form select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23509E2F' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+/* Focus states */
+.profile-form input:focus,
+.profile-form select:focus,
+.profile-form textarea:focus {
+  outline: none;
+  border-color: var(--brand-362);
+  box-shadow: 0 0 0 3px rgba(80, 158, 47, 0.1);
+}
+
+/* Validation states */
+.profile-form input:required:invalid:not(:placeholder-shown),
+.profile-form textarea:required:invalid:not(:placeholder-shown),
+.profile-form select:required:invalid {
+  border-color: rgba(198, 40, 40, 0.4);
+}
+
+.profile-form input:required:valid,
+.profile-form textarea:required:valid,
+.profile-form select:required:valid {
+  border-color: rgba(80, 158, 47, 0.5);
+}
+
+/* Checkboxes y radios */
+.checks,
+.radios {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.radios-inline {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.checks label,
+.radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.checks label:hover,
+.radios label:hover {
+  background: rgba(80, 158, 47, 0.05);
+}
+
+.checks input[type="checkbox"],
+.radios input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--brand-362);
+}
+
+/* File uploader */
+.uploader {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(80, 158, 47, 0.03);
+  border-radius: 8px;
+  border: 1px dashed rgba(80, 158, 47, 0.3);
+}
+
+.uploader label {
+  font-weight: 600;
+  color: var(--brand-362);
+}
+
+.uploader input[type="file"] {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #d0e4d8;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.uploader input[type="file"]:hover {
+  border-color: var(--brand-362);
+}
+
+.file-info {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(80, 158, 47, 0.15);
+}
+
+/* Status del formulario */
+.form-status {
+  margin: 0 0 1rem 0;
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(80, 158, 47, 0.1);
+  color: var(--brand-362);
+  border: 1px solid rgba(80, 158, 47, 0.3);
+}
+
+.form-status:empty {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 47.9375em) {
+  /* 767px */
+  .provider-info-card {
+    padding: 1.5rem;
+  }
+
+  .provider-info-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .provider-info-header .btn {
+    width: 100%;
+  }
+
+  .provider-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form {
+    padding: 1.5rem;
+  }
+
+  .fld-grid-3,
+  .fld-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .radios-inline {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

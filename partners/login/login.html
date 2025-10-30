@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Digital Lab - Log In</title>
+  <meta name="description" content="Página de inicio de sesión de Planasa Tech." />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header dinámico -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <section class="section" style="min-height:calc(100vh - 80px); display:flex; align-items:center; justify-content:center;">
+      <div class="pt-container" style="max-width:480px; width:100%;">
+        <header class="section-head" style="text-align:center; margin-bottom:2rem;">
+          <h1>Iniciar sesión</h1>
+          <p>Accede a la plataforma con tus credenciales de Planasa.</p>
+        </header>
+
+  <form id="login-form" action="/partners/projectplanner.html" method="get" class="card glass auth-form" aria-label="Formulario de inicio de sesión">
+          <label for="email">Correo electrónico
+            <input id="email" name="email" type="email" required autocomplete="email" value="javiersanchez@planasa.com" />
+          </label>
+
+          <label for="password">Contraseña
+            <input id="password" name="password" type="password" required autocomplete="current-password" value="12345-*-54321" />
+          </label>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0.5rem 0;">
+            <label style="display:inline-flex; align-items:center; gap:0.5rem;">
+              <input type="checkbox" name="remember" checked />
+              <span>Recordarme</span>
+            </label>
+            <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Iniciar sesión</button>
+        </form>
+
+        <div style="margin-top:2rem; text-align:center;">
+          <p style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--ink);">
+            ¿No tienes cuenta?
+          </p>
+          <a href="../join/join-ecosystem.html" class="ecosystem-link">Unirse al Ecosistema</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Fotos y otros son orientativos, creados a través de IA.</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header público
+    fetch('/components/header-public.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+      });
+  </script>
+  <script>
+  (function(){
+    const form = document.getElementById('login-form');
+    form?.addEventListener('submit', function(e){
+      e.preventDefault();
+      const emailInput = document.getElementById('email');
+      const email = (emailInput?.value || '').trim().toLowerCase();
+      const domain = email.split('@')[1] || '';
+      const role = domain === 'planasa.com' ? 'internal' : 'partner';
+      const userName = email.split('@')[0] || '';
+
+      try {
+        sessionStorage.setItem('isLoggedIn','true');
+        sessionStorage.setItem('userEmail', email);
+        sessionStorage.setItem('userRole', role);
+        sessionStorage.setItem('userName', userName);
+      } catch {}
+
+      // Redirigir a planner específico por rol
+      if (role === 'internal') {
+        window.location.href = '/partners/projectplanner-internal.html';
+      } else {
+        window.location.href = '/partners/projectplanner-partner.html';
+      }
+    });
+  })();
+  </script>
+  <script src="../../script.js"></script>
+</body>
+</html>

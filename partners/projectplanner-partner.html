@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Tech — Project Planner</title>
+  <meta name="description" content="Panel de proyectos para colaboradores externos de Planasa Tech." />
+  <link rel="stylesheet" href="/partners/partners.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header dinámico -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="section hero-dashboard">
+      <div class="pt-container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Project Planner</h1>
+            <p>Panel de proyectos para proveedores y colaboradores de Planasa Tech. Explora iniciativas, sigue el progreso y coordina acciones.</p>
+          </div>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <span class="stat-number">8</span>
+              <span class="stat-label">Proyectos Activos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">25%</span>
+              <span class="stat-label">Progreso Medio</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">4</span>
+              <span class="stat-label">Categorías Tech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="section filters-section">
+      <div class="pt-container">
+        <div class="filters-wrapper">
+          <div class="search-and-legend">
+            <div class="search-box">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <input type="search" id="project-search" placeholder="Buscar proyectos..." aria-label="Buscar proyectos" />
+            </div>
+
+            <div class="project-legend">
+              <span class="legend-item">
+                <div class="status-badge completed-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M13.5 4.5L6 12l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                Adjudicado
+              </span>
+              <span class="legend-item">
+                <div class="status-badge collab-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M14 14c0-2.21-2.69-4-6-4s-6 1.79-6 4" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                </div>
+                Colaborando
+              </span>
+              <span class="legend-item">
+                <div class="status-badge available-badge" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M8 5v3m0 3h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                Disponible
+              </span>
+            </div>
+          </div>
+
+          <div class="filters-container">
+            <div class="filter-section">
+              <span class="filter-section-title">Estado</span>
+              <div class="filters filters-status" role="toolbar" aria-label="Filtros por estado">
+                <button class="filter-btn" data-filter="completed" aria-pressed="false">
+                  <span class="filter-count">1</span> Adjudicado
+                </button>
+                <button class="filter-btn" data-filter="collaborating" aria-pressed="false">
+                  <span class="filter-count">2</span> Colaborando
+                </button>
+                <button class="filter-btn" data-filter="available" aria-pressed="false">
+                  <span class="filter-count">5</span> Disponible
+                </button>
+              </div>
+            </div>
+            <div class="filter-section">
+              <span class="filter-section-title">Etiquetas</span>
+              <div class="filters filters-tags" role="toolbar" aria-label="Filtros por tipo">
+                <button class="filter-btn" data-filter="ia" aria-pressed="false">
+                  <span class="filter-count">6</span> IA
+                </button>
+                <button class="filter-btn" data-filter="iot" aria-pressed="false">
+                  <span class="filter-count">1</span> IoT
+                </button>
+                <button class="filter-btn" data-filter="cloud" aria-pressed="false">
+                  <span class="filter-count">1</span> Cloud
+                </button>
+                <button class="filter-btn" data-filter="analytics" aria-pressed="false">
+                  <span class="filter-count">1</span> Analytics
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p id="filter-status" class="filter-status" aria-live="polite" role="status">Mostrando 8 proyectos</p>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="section projects-section">
+      <div class="pt-container">
+        <div id="projects-list" class="projects-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Portal de Proveedores</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header de partners
+    fetch('/components/header-partners.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        document.body.classList.add('has-sticky-header');
+        
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+        
+        // Inicializar menú de perfil
+        const profileBtn = document.getElementById('profile-menu-btn');
+        const profileMenu = document.getElementById('profile-menu');
+        profileBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+          profileBtn.setAttribute('aria-expanded', !expanded);
+          profileMenu.hidden = expanded;
+        });
+        
+        document.addEventListener('click', () => {
+          if (profileMenu && !profileMenu.hidden) {
+            profileBtn.setAttribute('aria-expanded', 'false');
+            profileMenu.hidden = true;
+          }
+        });
+        
+        // Logout
+        const logoutBtn = document.getElementById('logout-btn');
+        const logoutBtnMobile = document.getElementById('logout-btn-mobile');
+        [logoutBtn, logoutBtnMobile].forEach(btn => {
+          btn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.clear();
+            window.location.href = '/partners/login/login.html';
+          });
+        });
+      });
+  </script>
+  <script src="/partners/partners.js"></script>
+</body>
+</html>

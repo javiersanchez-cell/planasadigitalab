@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Tech — Matriz de Proveedores</title>
+  <meta name="description" content="Matriz de evaluación de proveedores: capacidad vs innovación." />
+  <link rel="stylesheet" href="partners-matrix.css" />
+  <link rel="stylesheet" href="/partners/partners.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header dinámico -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="section hero-matrix">
+      <div class="pt-container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Matriz de Proveedores</h1>
+            <p>Análisis visual de capacidad de entrega vs innovación tecnológica de partners estratégicos.</p>
+          </div>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <span class="stat-number" id="total-providers">0</span>
+              <span class="stat-label">Proveedores</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="avg-capacity">0</span>
+              <span class="stat-label">Capacidad Media</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="avg-innovation">0</span>
+              <span class="stat-label">Innovación Media</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Matriz + Analytics -->
+    <div class="pt-container">
+      <!-- 1) Matriz + 2 gráficas -->
+      <section class="section analytics-grid" aria-labelledby="analytics-title">
+        <h2 id="analytics-title" class="sr-only">Analítica</h2>
+
+        <article class="card glass" aria-labelledby="matrix-title" style="grid-column: span 2;">
+          <div class="analytics-head">
+            <h3 id="matrix-title">Matriz (Capacidad vs Innovación)</h3>
+            <div class="filters">
+              <label>Filtrar categoría
+                <select id="flt-cat">
+                  <option value="all">Todas</option>
+                  <option>Hardware</option><option>Software</option><option>Integrador</option><option>Consultor</option><option>Operador</option>
+                </select>
+              </label>
+              <label>Filtrar rol
+                <select id="flt-rol">
+                  <option value="all">Todos</option>
+                  <option>White</option><option>Green</option><option>Black</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="matrix-wrap">
+            <div class="matrix" id="matrix">
+              <div class="q q1" aria-hidden="true"></div>
+              <div class="q q2" aria-hidden="true"></div>
+              <div class="q q3" aria-hidden="true"></div>
+              <div class="q q4" aria-hidden="true"></div>
+              <div class="midline-x" aria-hidden="true"></div>
+              <div class="midline-y" aria-hidden="true"></div>
+              <div class="ticks" aria-hidden="true"></div>
+            </div>
+            <div class="axis-x">Capacidad / Delivery (0 → 100)</div>
+            <div class="axis-y">Innovación / IA (0 → 100)</div>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot" style="background:#e8f5e9"></i> ↑ Innovación, ← Capacidad</span>
+            <span><i class="dot" style="background:#e3f2fd"></i> ↑ Innovación, → Capacidad</span>
+            <span><i class="dot" style="background:#fff3e0"></i> ↓ Innovación, ← Capacidad</span>
+            <span><i class="dot" style="background:#fce4ec"></i> ↓ Innovación, → Capacidad</span>
+          </div>
+        </article>
+
+        <article class="card glass" aria-labelledby="chart-x-title">
+          <h3 id="chart-x-title">Capacidad/Delivery (X)</h3>
+          <div id="chart-x" class="chart" role="img" aria-label="Barras de Capacidad por proveedor"></div>
+        </article>
+
+        <article class="card glass" aria-labelledby="chart-y-title">
+          <h3 id="chart-y-title">Innovación/IA (Y)</h3>
+          <div id="chart-y" class="chart" role="img" aria-label="Barras de Innovación por proveedor"></div>
+        </article>
+      </section>
+
+      <!-- 2) Tabla -->
+      <section class="section card glass" aria-labelledby="list-title">
+        <h2 id="list-title">Lista de Proveedores</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Empresa</th><th>Contacto</th><th>Email</th><th>Teléfono</th>
+                <th>Rol</th><th>Categoría</th>
+                <th>Ecosistema</th><th>Áreas</th>
+                <th>Experiencia</th>
+                <th>Capacidad</th><th>Adaptación</th><th>Innovación</th><th>Coste</th><th>Fiabilidad</th>
+                <th>X</th><th>Y</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-body"></tbody>
+          </table>
+        </div>
+        <div class="btns" style="margin-top:1.5rem">
+          <button type="button" class="btn btn-primary" id="btn-export">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Exportar CSV
+          </button>
+          <label class="btn btn-secondary" role="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Importar CSV
+            <input id="btn-import" type="file" accept=".csv,text/csv" hidden />
+          </label>
+          <button type="button" class="btn btn-ghost" id="btn-clear">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+            Limpiar datos
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Matriz de Proveedores</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header de partners internal
+    fetch('/components/header-partners-internal.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        document.body.classList.add('has-sticky-header');
+        
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+        
+        // Inicializar menú de perfil
+        const profileBtn = document.getElementById('profile-menu-btn');
+        const profileMenu = document.getElementById('profile-menu');
+        profileBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+          profileBtn.setAttribute('aria-expanded', !expanded);
+          profileMenu.hidden = expanded;
+        });
+        
+        document.addEventListener('click', () => {
+          if (profileMenu && !profileMenu.hidden) {
+            profileMenu.hidden = true;
+            profileBtn?.setAttribute('aria-expanded', 'false');
+          }
+        });
+      })
+      .catch(err => console.error('Error al cargar el header:', err));
+  </script>
+  <script src="partners-matrix.js" defer></script>
+</body>
+</html>

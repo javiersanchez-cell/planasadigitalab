@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Tech — Project Planner (Interno)</title>
+  <meta name="description" content="Project Planner interno con visión de partners apuntados y acceso a la matriz." />
+  <link rel="stylesheet" href="/partners/partners.css" />
+  <link rel="stylesheet" href="/partners/partners-internal.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header dinámico -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="section hero-dashboard">
+      <div class="pt-container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Project Planner Interno</h1>
+            <p>Visión global de proveedores y su participación en proyectos.</p>
+          </div>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <span class="stat-number">9</span>
+              <span class="stat-label">Proveedores Totales</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">1</span>
+              <span class="stat-label">Proyectos Completados</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">8</span>
+              <span class="stat-label">Proyectos Activos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Providers Overview -->
+    <section class="section providers-overview-section">
+      <div class="pt-container">
+        <div id="providers-overview" class="providers-overview"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalles del proveedor -->
+  <div id="provider-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      <div id="modal-body">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Portal de Proveedores</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header de partners internal
+    fetch('/components/header-partners-internal.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        document.body.classList.add('has-sticky-header');
+        
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+        
+        // Inicializar menú de perfil
+        const profileBtn = document.getElementById('profile-menu-btn');
+        const profileMenu = document.getElementById('profile-menu');
+        profileBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+          profileBtn.setAttribute('aria-expanded', !expanded);
+          profileMenu.hidden = expanded;
+        });
+        
+        document.addEventListener('click', () => {
+          if (profileMenu && !profileMenu.hidden) {
+            profileBtn.setAttribute('aria-expanded', 'false');
+            profileMenu.hidden = true;
+          }
+        });
+        
+        // Logout
+        const logoutBtn = document.getElementById('logout-btn');
+        const logoutBtnMobile = document.getElementById('logout-btn-mobile');
+        [logoutBtn, logoutBtnMobile].forEach(btn => {
+          btn?.addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.clear();
+            window.location.href = '/partners/login/login.html';
+          });
+        });
+      });
+  </script>
+  <script>
+    // Datos de proveedores y proyectos
+    const providersData = [
+      {
+        name: 'Microsoft',
+        logo: '/assets/Microsoft.png',
+        logoLink: 'https://www.microsoft.com/',
+        projects: [
+          {
+            name: 'Migración Cloud híbrida',
+            progress: 45,
+            timeline: [
+              { 
+                phase: 'Análisis de Infraestructura', 
+                date: 'Paso 1', 
+                description: 'Evaluación de cargas de trabajo y planificación de migración Azure/AWS.',
+                deliverables: [
+                  { name: 'Assessment Infraestructura', type: 'pdf', url: '#' },
+                  { name: 'Plan de Migración', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'Migración Piloto', 
+                date: 'Paso 2', 
+                description: 'Migración de aplicaciones no críticas para validación de arquitectura.',
+                deliverables: [
+                  { name: 'Informe de Migración Piloto', type: 'pdf', url: '#' },
+                  { name: 'Configuración de Red', type: 'pdf', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Escalabilidad', value: '+300%' },
+              { label: 'Reducción de costes', value: '-18%' }
+            ]
+          },
+          {
+            name: 'Dashboard de Analytics unificado',
+            progress: 30,
+            timeline: [
+              { 
+                phase: 'Definición de KPIs', 
+                date: 'Paso 1', 
+                description: 'Identificación de métricas clave de negocio y operativas.',
+                deliverables: [
+                  { name: 'Catálogo de KPIs', type: 'pdf', url: '#' },
+                  { name: 'Mockups de Dashboard', type: 'pptx', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Fuentes de datos integradas', value: '12' },
+              { label: 'Usuarios activos', value: '45' }
+            ]
+          }
+        ],
+        uploads: [],
+        tag: 'Cloud & Infraestructura'
+      },
+      {
+        name: 'Vodafone',
+        logo: '/assets/Vodafone.webp',
+        logoLink: 'https://www.vodafone.com/',
+        projects: [
+          {
+            name: 'Forecast de producción',
+            progress: 50,
+            timeline: [
+              { 
+                phase: 'Recopilación de Datos Históricos', 
+                date: 'Paso 1', 
+                description: 'Integración de datos de producción, clima y demanda de los últimos 5 años.',
+                deliverables: [
+                  { name: 'Dataset Consolidado', type: 'zip', url: '#' },
+                  { name: 'Informe de Calidad de Datos', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'Desarrollo de Modelos Predictivos', 
+                date: 'Paso 2', 
+                description: 'Entrenamiento de modelos de series temporales y backtesting.',
+                deliverables: [
+                  { name: 'Modelos de Forecast', type: 'zip', url: '#' },
+                  { name: 'Resultados de Backtesting', type: 'pdf', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Precisión de forecast', value: '89%' },
+              { label: 'Reducción de desperdicio', value: '-22%' }
+            ]
+          },
+          {
+            name: 'Detección de anomalías en cadena de frío',
+            progress: 25,
+            timeline: [
+              { 
+                phase: 'Instrumentación', 
+                date: 'Paso 1', 
+                description: 'Instalación de sensores de temperatura y conectividad IoT en cámaras frigoríficas.',
+                deliverables: [
+                  { name: 'Plan de Despliegue', type: 'pdf', url: '#' },
+                  { name: 'Configuración de Sensores', type: 'pdf', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Anticipación de incidentes', value: '4-6h' },
+              { label: 'Reducción de pérdidas', value: '-35%' }
+            ]
+          }
+        ],
+        uploads: [],
+        tag: 'Conectividad IoT'
+      },
+      {
+        name: 'Hiberus',
+        logo: '/assets/Hiberus.png',
+        logoLink: 'https://www.hiberus.com/',
+        projects: [
+          {
+            name: 'AI4Berries',
+            progress: 100,
+            timeline: [
+              { 
+                phase: 'Presentación y Exposición de Proyectos', 
+                date: 'Paso 1', 
+                description: 'Reuniones iniciales con partners tecnológicos. Presentación del proyecto y objetivos de negocio. Análisis preliminar de requisitos técnicos.',
+                deliverables: [
+                  { name: 'Presentación del Proyecto', type: 'pptx', url: '#' },
+                  { name: 'Acuerdos de Confidencialidad', type: 'pdf', url: '#' },
+                  { name: 'Análisis de Requisitos Técnicos', type: 'pdf', url: '#' },
+                  { name: 'Propuesta Económica Inicial', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'PoC - Proof of Concept', 
+                date: 'Paso 2', 
+                description: 'Análisis de datos históricos disponibles. Desarrollo de prototipo con algoritmos de Machine Learning. Validación de viabilidad técnica y precisión inicial.',
+                deliverables: [
+                  { name: 'Análisis de Datos Históricos', type: 'pdf', url: '#' },
+                  { name: 'Prototipo ML', type: 'zip', url: '#' },
+                  { name: 'Informe de Viabilidad Técnica', type: 'pdf', url: '#' },
+                  { name: 'Resultados Preliminares', type: 'pptx', url: '#' }
+                ]
+              },
+              { 
+                phase: 'MVP - Producto Mínimo Viable', 
+                date: 'Paso 3', 
+                description: 'Desarrollo de modelos predictivos optimizados. Integración con sistemas existentes de Planasa. Validación en centros piloto seleccionados.',
+                deliverables: [
+                  { name: 'Modelo Predictivo Optimizado', type: 'zip', url: '#' },
+                  { name: 'API REST para Integración', type: 'zip', url: '#' },
+                  { name: 'Dashboard de Monitorización', type: 'link', url: '#' },
+                  { name: 'Documentación Técnica Completa', type: 'pdf', url: '#' },
+                  { name: 'Informe de Validación Piloto', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'Decisión y Adjudicación', 
+                date: 'Paso 4', 
+                description: 'Evaluación técnica y económica del proyecto. Validación de resultados obtenidos en fase piloto. Firma de contrato de despliegue y mantenimiento.',
+                deliverables: [
+                  { name: 'Evaluación Técnica y Económica', type: 'pdf', url: '#' },
+                  { name: 'Contrato de Despliegue', type: 'pdf', url: '#' },
+                  { name: 'Plan de Implementación', type: 'pdf', url: '#' },
+                  { name: 'Plan de Formación Equipo Interno', type: 'pptx', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Eficiencia energética', value: '-20%' },
+              { label: 'Reducción de residuos', value: '-30%' },
+              { label: 'Ahorro de recursos', value: '17-23%' },
+              { label: 'Precisión del modelo', value: '94%' }
+            ]
+          }
+        ],
+        uploads: ['Modelo PoC', 'Documentación técnica', 'Cronograma', 'Propuesta económica'],
+        tag: 'IA & Machine Learning'
+      },
+      {
+        name: 'GOLIVE',
+        logo: '/assets/GoLive.png',
+        logoLink: 'https://www.onegolive.com/',
+        projects: [
+          {
+            name: 'Visión artificial de calidad',
+            progress: 35,
+            timeline: [
+              { 
+                phase: 'Análisis y Diseño', 
+                date: 'Paso 1', 
+                description: 'Definición de parámetros de calidad y configuración de cámaras industriales.',
+                deliverables: [
+                  { name: 'Especificación Técnica Cámaras', type: 'pdf', url: '#' },
+                  { name: 'Parámetros de Calidad', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'Desarrollo PoC', 
+                date: 'Paso 2', 
+                description: 'Desarrollo de modelos de visión artificial para detección de defectos.',
+                deliverables: [
+                  { name: 'Modelo de Detección', type: 'zip', url: '#' },
+                  { name: 'Resultados Pruebas PoC', type: 'pdf', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Precisión de detección', value: '87%' },
+              { label: 'Reducción de errores', value: '-45%' }
+            ]
+          }
+        ],
+        uploads: [],
+        tag: 'Visión Artificial'
+      },
+      {
+        name: 'Tecnipesa',
+        logo: '/assets/Tecnipesa.webp',
+        logoLink: 'https://tecnipesa.com/',
+        projects: [
+          {
+            name: 'Recomendador de riego',
+            progress: 60,
+            timeline: [
+              { 
+                phase: 'Instalación de Sensores', 
+                date: 'Paso 1', 
+                description: 'Despliegue de sensores de humedad de suelo y estaciones meteorológicas.',
+                deliverables: [
+                  { name: 'Plan de Instalación', type: 'pdf', url: '#' },
+                  { name: 'Mapeo de Sensores', type: 'pdf', url: '#' }
+                ]
+              },
+              { 
+                phase: 'Calibración y Pruebas', 
+                date: 'Paso 2', 
+                description: 'Calibración de algoritmos de evapotranspiración y primeras recomendaciones.',
+                deliverables: [
+                  { name: 'Informe de Calibración', type: 'pdf', url: '#' },
+                  { name: 'Dashboard de Riego', type: 'link', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Ahorro de agua', value: '25%' },
+              { label: 'Mejora en rendimiento', value: '+12%' }
+            ]
+          }
+        ],
+        uploads: [],
+        tag: 'Automatización Agrícola'
+      },
+      {
+        name: 'Qampo',
+        logo: '/assets/Qampo-logo.png',
+        logoLink: 'https://qampo.es/',
+        projects: [
+          {
+            name: 'Red de sensores IoT',
+            progress: 20,
+            timeline: [
+              { 
+                phase: 'Diseño de Red', 
+                date: 'Paso 1', 
+                description: 'Arquitectura de red IoT con conectividad LoRaWAN y gateways.',
+                deliverables: [
+                  { name: 'Diseño de Arquitectura', type: 'pdf', url: '#' },
+                  { name: 'Selección de Hardware', type: 'pdf', url: '#' }
+                ]
+              }
+            ],
+            deliverables: [],
+            metrics: [
+              { label: 'Cobertura', value: '95%' },
+              { label: 'Latencia', value: '<5s' }
+            ]
+          }
+        ],
+        uploads: [],
+        tag: 'IoT Agrícola'
+      },
+      {
+        name: 'Seagull (BarTender)',
+        logo: '/assets/BarTender.png',
+        logoLink: '#',
+        projects: [],
+        uploads: [],
+        tag: 'Trazabilidad'
+      },
+      {
+        name: 'Zebra',
+        logo: '/assets/Zebra.png',
+        logoLink: '#',
+        projects: [],
+        uploads: [],
+        tag: 'Hardware Industrial'
+      },
+      {
+        name: 'Hispatec',
+        logo: '/assets/hispatec.png',
+        logoLink: '#',
+        projects: [],
+        uploads: [],
+        tag: 'Trazabilidad en cadena de frío'
+      }
+    ];
+
+    // Renderizar vista de proveedores
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('providers-overview');
+      if (!container) return;
+
+      container.innerHTML = providersData.map((provider, index) => {
+        // Calcular progreso promedio del proveedor si tiene proyectos
+        const hasProjects = provider.projects.length > 0;
+        const avgProgress = hasProjects 
+          ? Math.round(provider.projects.reduce((sum, p) => sum + p.progress, 0) / provider.projects.length)
+          : 0;
+        
+        return `
+        <div class="provider-card card glass" data-provider-index="${index}">
+          <div class="provider-header">
+            <div class="provider-identity">
+              <a href="${provider.logoLink}" target="_blank" rel="noopener noreferrer">
+                <img src="${provider.logo}" alt="${provider.name}" class="provider-avatar" />
+              </a>
+              <div>
+                <h3 class="provider-name">${provider.name}</h3>
+                <p class="provider-meta">${provider.tag}</p>
+              </div>
+            </div>
+            ${avgProgress > 0 ? `
+            <div class="provider-progress-circle">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path class="circle" stroke-dasharray="${avgProgress}, 100" 
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <text x="18" y="20.35" class="percentage">${avgProgress}%</text>
+              </svg>
+            </div>
+            ` : ''}
+          </div>
+
+          ${hasProjects ? `
+          <div class="provider-projects">
+            <h4>Proyectos:</h4>
+            <div class="projects-chips">
+              ${provider.projects.map((project, projectIndex) => `
+                <div class="project-container">
+                  <span class="project-chip" onclick="toggleProjectDetails(${index}, ${projectIndex})">
+                    ${project.name} <span class="project-progress-badge">${project.progress}%</span>
+                  </span>
+                  <div class="project-details-inline" id="details-${index}-${projectIndex}" style="display: none;">
+                    <div class="project-details-content">
+                      <div class="details-section">
+                        <h4 class="details-section-title">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                          </svg>
+                          Timeline del Proyecto
+                        </h4>
+                        <div class="timeline">
+                          ${project.timeline.map(t => `
+                            <div class="timeline-item">
+                              <div class="timeline-marker"></div>
+                              <div class="timeline-content">
+                                <strong>${t.phase}</strong>
+                                <span class="timeline-date">${t.date}</span>
+                                <p>${t.description}</p>
+                                ${t.deliverables && t.deliverables.length > 0 ? `
+                                  <div class="timeline-deliverables">
+                                    ${t.deliverables.map(d => `
+                                      <a href="${d.url}" class="timeline-deliverable-item" download>
+                                        <div class="timeline-deliverable-icon">
+                                          ${d.type === 'pdf' ? `
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                              <polyline points="14 2 14 8 20 8"/>
+                                            </svg>
+                                          ` : d.type === 'zip' ? `
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                              <polyline points="7 10 12 15 17 10"/>
+                                              <line x1="12" y1="15" x2="12" y2="3"/>
+                                            </svg>
+                                          ` : d.type === 'pptx' ? `
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                              <line x1="3" y1="9" x2="21" y2="9"/>
+                                              <line x1="9" y1="21" x2="9" y2="9"/>
+                                            </svg>
+                                          ` : `
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                            </svg>
+                                          `}
+                                        </div>
+                                        <span class="timeline-deliverable-name">${d.name}</span>
+                                        <span class="timeline-deliverable-type">${d.type.toUpperCase()}</span>
+                                      </a>
+                                    `).join('')}
+                                  </div>
+                                ` : ''}
+                              </div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                      
+                      <div class="details-section">
+                        <h4 class="details-section-title">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                          </svg>
+                          Todos los Entregables (${project.timeline.reduce((total, t) => total + (t.deliverables ? t.deliverables.length : 0), 0)} documentos)
+                        </h4>
+                        <div class="deliverables-grid">
+                          ${project.timeline.flatMap(t => t.deliverables || []).map(d => `
+                            <a href="${d.url}" class="deliverable-card" download>
+                              <div class="deliverable-icon">
+                                ${d.type === 'pdf' ? `
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                  </svg>
+                                ` : d.type === 'zip' ? `
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                  </svg>
+                                ` : d.type === 'pptx' ? `
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="3" y1="9" x2="21" y2="9"/>
+                                    <line x1="9" y1="21" x2="9" y2="9"/>
+                                  </svg>
+                                ` : `
+                                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                  </svg>
+                                `}
+                              </div>
+                              <div class="deliverable-info">
+                                <span class="deliverable-name">${d.name}</span>
+                                <span class="deliverable-type">${d.type.toUpperCase()}</span>
+                              </div>
+                              <svg class="deliverable-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                              </svg>
+                            </a>
+                          `).join('')}
+                        </div>
+                      </div>
+                      
+                      <div class="details-section">
+                        <h4 class="details-section-title">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"/>
+                            <line x1="18" y1="20" x2="18" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="16"/>
+                          </svg>
+                          Métricas de Impacto
+                        </h4>
+                        <div class="metrics-grid">
+                          ${project.metrics.map(m => `
+                            <div class="metric-card">
+                              <div class="metric-value">${m.value}</div>
+                              <div class="metric-label">${m.label}</div>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ` : `
+          <div class="provider-projects">
+            <p class="no-projects">Sin proyectos</p>
+          </div>
+          `}
+        </div>
+      `}).join('');
+    });
+    
+    // Función para toggle de detalles inline del proyecto
+    function toggleProjectDetails(providerIndex, projectIndex) {
+      const detailsId = `details-${providerIndex}-${projectIndex}`;
+      const detailsElement = document.getElementById(detailsId);
+      
+      if (detailsElement) {
+        if (detailsElement.style.display === 'none') {
+          detailsElement.style.display = 'block';
+        } else {
+          detailsElement.style.display = 'none';
+        }
+      }
+    }
+    
+    // Función para mostrar detalles de un proyecto
+    function showProjectDetails(projectName) {
+      const modal = document.getElementById('provider-modal');
+      const modalBody = document.getElementById('modal-body');
+      const closeBtn = modal.querySelector('.modal-close');
+      const overlay = modal.querySelector('.modal-overlay');
+      
+      // Datos de ejemplo del proyecto
+      const projectDetails = {
+        'AI4Berries': {
+          name: 'AI4Berries',
+          description: 'Plataforma de IA para optimización integral del cultivo de berries',
+          status: 'Completado',
+          provider: 'Hiberus',
+          phases: [
+            { name: 'Presentación', status: 'completed', date: 'Abril 2023' },
+            { name: 'PoC', status: 'completed', date: 'Mayo-Junio 2023' },
+            { name: 'MVP', status: 'completed', date: 'Julio-Sept 2023' },
+            { name: 'Adjudicación', status: 'completed', date: 'Octubre 2023' }
+          ],
+          objectives: [
+            'Predecir calidad del fruto antes de cosecha',
+            'Optimizar momentos de recolección',
+            'Reducir pérdidas post-cosecha',
+            'Mejorar trazabilidad de lotes'
+          ],
+          technologies: ['Python', 'TensorFlow', 'Azure ML', 'FastAPI', 'React']
+        }
+      };
+      
+      const project = projectDetails[projectName];
+      if (!project) return;
+      
+      modalBody.innerHTML = `
+        <div class="project-details-modal">
+          <div class="modal-header">
+            <div>
+              <h2 id="modal-title">${project.name}</h2>
+              <p class="modal-subtitle">${project.description}</p>
+            </div>
+            <div class="modal-status-badge status-${project.status.toLowerCase()}">
+              ${project.status}
+            </div>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Proveedor adjudicado</h3>
+            <p style="font-size: 1.1rem; font-weight: 600; color: var(--brand-362);">${project.provider}</p>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Fases del proyecto</h3>
+            <div class="phases-grid">
+              ${project.phases.map((phase, i) => `
+                <div class="phase-card phase-${phase.status}">
+                  <div class="phase-number">${i + 1}</div>
+                  <h4>${phase.name}</h4>
+                  <span class="phase-date">${phase.date}</span>
+                  <div class="phase-status-icon">
+                    ${phase.status === 'completed' ? '✓' : '○'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Objetivos del proyecto</h3>
+            <ul class="deliverables-list">
+              ${project.objectives.map(obj => `
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 4.5L6 12l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${obj}</li>
+              `).join('')}
+            </ul>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Stack tecnológico</h3>
+            <div class="tech-stack">
+              ${project.technologies.map(tech => `
+                <span class="tech-badge">${tech}</span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      const closeModal = () => {
+        modal.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      };
+      
+      closeBtn.onclick = closeModal;
+      overlay.onclick = closeModal;
+      
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    }
+    
+    // Función para mostrar el modal con detalles del proveedor
+    function showProviderDetails(provider) {
+      if (!provider.details) return;
+      
+      const modal = document.getElementById('provider-modal');
+      const modalBody = document.getElementById('modal-body');
+      const closeBtn = modal.querySelector('.modal-close');
+      const overlay = modal.querySelector('.modal-overlay');
+      
+      modalBody.innerHTML = `
+        <div class="provider-details-modal">
+          <div class="modal-header">
+            <img src="${provider.logo}" alt="${provider.name}" class="modal-provider-logo" />
+            <div>
+              <h2 id="modal-title">${provider.name}</h2>
+              <p class="modal-subtitle">${provider.tag}</p>
+            </div>
+            <div class="modal-progress">
+              <div class="modal-progress-circle">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                  <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="circle" stroke-dasharray="${provider.progress}, 100" 
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <text x="18" y="20.35" class="percentage">${provider.progress}%</text>
+                </svg>
+              </div>
+              <span class="modal-status">Proyecto Completado</span>
+            </div>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Timeline del proyecto</h3>
+            <div class="timeline">
+              ${provider.details.timeline.map(item => `
+                <div class="timeline-item">
+                  <div class="timeline-marker"></div>
+                  <div class="timeline-content">
+                    <h4>${item.phase}</h4>
+                    <span class="timeline-date">${item.date}</span>
+                    <p>${item.description}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Entregables</h3>
+            <ul class="deliverables-list">
+              ${provider.details.deliverables.map(d => `
+                <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 4.5L6 12l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${d}</li>
+              `).join('')}
+            </ul>
+          </div>
+          
+          <div class="modal-section">
+            <h3>Métricas de éxito</h3>
+            <div class="metrics-grid">
+              ${provider.details.metrics.map(m => `
+                <div class="metric-card">
+                  <span class="metric-value">${m.value}</span>
+                  <span class="metric-label">${m.label}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      const closeModal = () => {
+        modal.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+      };
+      
+      closeBtn.onclick = closeModal;
+      overlay.onclick = closeModal;
+      
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    }
+  </script>
+</body>
+</html>

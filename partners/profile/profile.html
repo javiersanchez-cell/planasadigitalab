@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Digital Lab - Perfil</title>
+  <meta name="description" content="Gestión del perfil de proveedor en el ecosistema Planasa Tech." />
+  <link rel="stylesheet" href="../../styles.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="stylesheet" href="profile.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header para área de proveedores -->
+  <header class="pt-header sticky" role="banner">
+    <div class="pt-container pt-header-inner">
+      <a href="/index.html" class="pt-brand" aria-label="Planasa Tech, ir al inicio">
+        <img src="/assets/PlanasaDigitalLogo.png" alt="Planasa Tech" loading="eager" />
+      </a>
+
+      <nav class="pt-nav-desktop" aria-label="Navegación principal">
+        <a href="/partners/projectplanner-partner.html" class="pt-nav-link">Project Planner</a>
+        
+        <div class="pt-user">
+          <button id="profile-menu-btn"
+                  class="profile-btn"
+                  aria-label="Abrir menú de perfil"
+                  aria-haspopup="menu"
+                  aria-controls="profile-menu"
+                  aria-expanded="false">
+            <img src="/assets/avatar.png" alt="Perfil" />
+          </button>
+
+          <ul id="profile-menu" class="profile-menu" role="menu" aria-labelledby="profile-menu-btn" hidden>
+            <li role="none"><a role="menuitem" href="/partners/profile/profile.html" tabindex="-1">Ver perfil</a></li>
+            <li role="none"><a role="menuitem" href="#" id="logout-btn" tabindex="-1">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <button id="pt-menu-btn" class="pt-menu-btn" aria-label="Abrir menú" aria-controls="pt-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Drawer móvil -->
+    <nav id="pt-drawer" class="pt-drawer" aria-label="Menú móvil" hidden>
+      <a class="pt-drawer-link" href="/partners/projectplanner-partner.html">Project Planner</a>
+      <a class="pt-drawer-link" href="/partners/profile/profile.html">Ver perfil</a>
+      <a class="pt-drawer-link" href="#" id="logout-btn-mobile">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main id="main" class="section">
+    <div class="pt-container">
+      <header class="section-head">
+        <h1>Perfil de Proveedor</h1>
+        <p>Información del proveedor y configuración de preferencias.</p>
+      </header>
+
+      <!-- Tarjeta de información del proveedor -->
+      <div class="card glass provider-info-card">
+        <div class="provider-info-header">
+          <h2>Información del Proveedor</h2>
+          <button type="button" id="btn-edit-mode" class="btn btn-secondary">Editar Perfil</button>
+        </div>
+        <div class="provider-info-grid">
+          <div class="provider-info-item">
+            <span class="provider-info-label">Nombre del Proveedor</span>
+            <span class="provider-info-value" id="display-empresaLegal">Hiberus Tecnología</span>
+          </div>
+          <div class="provider-info-item">
+            <span class="provider-info-label">Nombre de Contacto</span>
+            <span class="provider-info-value" id="display-contactoNombre">Javier Sánchez</span>
+          </div>
+          <div class="provider-info-item">
+            <span class="provider-info-label">Email de Contacto</span>
+            <span class="provider-info-value" id="display-contactoEmail">javier.sanchez@hiberus.com</span>
+          </div>
+          <div class="provider-info-item">
+            <span class="provider-info-label">Teléfono</span>
+            <span class="provider-info-value" id="display-contactoTelefono">+34 976 123 456</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado accesible -->
+      <p id="status" class="form-status" aria-live="polite" role="status"></p>
+
+      <!-- Formulario principal -->
+      <form id="provider-form" class="card glass profile-form" novalidate aria-describedby="form-help">
+        <p id="form-help" class="sr-only">Todos los campos requeridos deben completarse; el anexo admite un único archivo hasta 10MB de tipos permitidos.</p>
+
+        <!-- 1. Nombre Empresa Proveedor (Legal) -->
+        <fieldset class="fld">
+          <legend>1. Empresa Proveedor (Legal)</legend>
+          <label>Nombre legal
+            <input type="text" name="empresaLegal" required autocomplete="organization" placeholder="Nombre legal de la empresa" value="Hiberus Tecnología" />
+          </label>
+        </fieldset>
+
+        <!-- 2. Contacto (Nombre/Email/Teléfono) -->
+        <fieldset class="fld fld-grid-3">
+          <legend>2. Contacto</legend>
+          <label>Nombre
+            <input type="text" name="contactoNombre" required autocomplete="name" placeholder="Nombre de contacto" value="Javier Sánchez" />
+          </label>
+          <label>Email
+            <input type="email" name="contactoEmail" required autocomplete="email" placeholder="contacto@empresa.com" value="javier.sanchez@hiberus.com" />
+          </label>
+          <label>Teléfono
+            <input type="tel" name="contactoTelefono" autocomplete="tel" placeholder="+34 600 000 000" value="+34 976 123 456" />
+          </label>
+        </fieldset>
+
+        <!-- 3. Descripción Proveedor (tipologías) -->
+        <fieldset class="fld">
+          <legend>3. Descripción Proveedor</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="tipoProveedor" value="hardware" /> Proveedor Hardware</label>
+            <label><input type="checkbox" name="tipoProveedor" value="software" checked /> Proveedor Software</label>
+            <label><input type="checkbox" name="tipoProveedor" value="consultor" checked /> Consultor - Diseña y Adapta soluciones</label>
+            <label><input type="checkbox" name="tipoProveedor" value="integrador" /> Integrador - Conecta tecnología con procesos</label>
+            <label><input type="checkbox" name="tipoProveedor" value="operador" /> Operador / Soporte - Gestión y mantenimiento</label>
+            <label><input type="checkbox" name="tipoProveedor" value="otras" /> Otras</label>
+          </div>
+          <label>Descripción breve
+            <textarea name="descripcionProveedor" rows="3" placeholder="Resumen de propuesta de valor y foco">Proveedor especializado en soluciones cloud y transformación digital para el sector agroindustrial.</textarea>
+          </label>
+        </fieldset>
+
+        <!-- 4. Rol (White/Green/Black) -->
+        <fieldset class="fld">
+          <legend>4. Rol</legend>
+          <div class="radios">
+            <label><input type="radio" name="rol" value="white" /> White - Relación Inicial</label>
+            <label><input type="radio" name="rol" value="green" checked /> Green - Producto/Idea con referencias</label>
+            <label><input type="radio" name="rol" value="black" /> Black - Partner Estratégico</label>
+          </div>
+        </fieldset>
+
+        <!-- 5. Relación Ecosistema -->
+        <fieldset class="fld">
+          <legend>5. Relación Ecosistema</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="ecosistema" value="corporativos" /> Sistemas Corporativos (ERP; Finanzas, HR, Compras)</label>
+            <label><input type="checkbox" name="ecosistema" value="operaciones" checked /> Operaciones (Producción, Mantenimiento, Calidad, Logística)</label>
+            <label><input type="checkbox" name="ecosistema" value="infraestructura" checked /> Infraestructura (Cloud, Ciberseguridad, Redes, Dispositivos)</label>
+            <label><input type="checkbox" name="ecosistema" value="innovacion" checked /> Innovación (IA, IoT, RA/RV)</label>
+            <label><input type="checkbox" name="ecosistema" value="otras" /> Otras</label>
+          </div>
+        </fieldset>
+
+        <!-- 6. Áreas de Solución -->
+        <fieldset class="fld">
+          <legend>6. Áreas de Solución</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="areas" value="cloud" checked /> Cloud / Plataformas (Azure, AWS, etc.)</label>
+            <label><input type="checkbox" name="areas" value="apps" checked /> Aplicaciones (Web, Móvil, APIs, Integraciones)</label>
+            <label><input type="checkbox" name="areas" value="hardware" /> Hardware (Tablets, Escáneres, Impresoras, Trackers)</label>
+            <label><input type="checkbox" name="areas" value="otras" /> Otras</label>
+          </div>
+        </fieldset>
+
+        <!-- 7. Tecnologías Clave (+ aviso) -->
+        <fieldset class="fld">
+          <legend>7. Tecnologías Clave</legend>
+          <label>Detalle tecnologías
+            <textarea name="tecnologias" rows="3" placeholder="Stacks, productos y certificaciones relevantes">Azure Cloud, IoT Hub, Power BI, Microsoft Dynamics 365. Certificaciones: Microsoft Certified Solutions Expert (MCSE), Azure IoT Developer.</textarea>
+          </label>
+          <small class="note">Este contenido no está creado ni respaldado por Microsoft; los datos se envían al propietario del formulario.</small>
+        </fieldset>
+
+        <!-- 8. Experiencia (sector) -->
+        <fieldset class="fld">
+          <legend>8. Experiencia</legend>
+          <div class="radios">
+            <label><input type="radio" name="experiencia" value="nula" /> Nula (sin experiencia agrícola/industrial)</label>
+            <label><input type="radio" name="experiencia" value="parecidas" /> Experiencias parecidas (sector industrial)</label>
+            <label><input type="radio" name="experiencia" value="experiencia" checked /> Experiencia (sector agrícola/industrial)</label>
+            <label><input type="radio" name="experiencia" value="amplia" /> Amplia experiencia (sector agrícola/industrial)</label>
+          </div>
+        </fieldset>
+
+        <!-- 9. Casos de Uso -->
+        <fieldset class="fld">
+          <legend>9. Casos de Uso</legend>
+          <textarea name="casosUso" rows="4" placeholder="Describa casos implementados, referencias y resultados">Implementación de sistema IoT para monitorización de cultivos en 15 fincas agrícolas. Desarrollo de plataforma de trazabilidad para producción de berries. Resultados: 30% reducción de costes operativos, 25% mejora en eficiencia de riego.</textarea>
+        </fieldset>
+
+        <!-- 10. Otros / Cargar archivo -->
+        <fieldset class="fld">
+          <legend>10. Otros / Anexo</legend>
+          <label>Otros comentarios
+            <textarea name="otros" rows="3" placeholder="Notas adicionales relevantes"></textarea>
+          </label>
+
+          <div class="uploader">
+            <label for="anexo">Cargar archivo (1) — Máx 10MB</label>
+            <input id="anexo" name="anexo" type="file"
+                   accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*,audio/*,video/*,.csv,.txt" />
+            <small class="note">Tipos: Word, Excel, PPT, PDF, Imagen, Vídeo, Audio; solo se guarda el nombre de archivo a nivel local.</small>
+            <p id="anexo-info" class="file-info" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <!-- Acciones -->
+        <div class="actions">
+          <button type="button" id="btn-save" class="btn btn-primary">Guardar Cambios</button>
+          <button type="button" id="btn-cancel" class="btn btn-ghost">Cancelar</button>
+          <button type="button" id="btn-export" class="btn btn-ghost">Exportar JSON</button>
+          <label class="btn btn-ghost">
+            Importar JSON
+            <input id="btn-import" type="file" accept="application/json" hidden />
+          </label>
+          <button type="button" id="btn-reset" class="btn btn-danger">Restablecer</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Perfil de Proveedor</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="profile.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Digital Lab</title>
+  <meta name="description" content="Infraestructura híbrida, datos y IA para la transformación tecnológica de Planasa." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <!-- Accesibilidad: enlace para saltar al contenido -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Fondo de partículas -->
+  <canvas id="pt-particles" aria-hidden="true"></canvas>
+
+  <!-- Header público -->
+  <div id="header-placeholder"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="hero" class="section hero-section">
+      <div class="bg-orb orb-a" aria-hidden="true"></div>
+      <div class="bg-orb orb-b" aria-hidden="true"></div>
+
+      <div class="pt-container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="badge">Infra + Datos + IA</span>
+          <h1>Ecosistema de Partners de Planasa</h1>
+          <p>Conectamos operaciones, datos y personas con infraestructura híbrida, analítica y automatización para acelerar decisiones y reforzar la seguridad end‑to‑end.</p>
+
+          <div class="kpis" aria-label="Indicadores clave">
+            <div class="kpi card breathe reveal">
+              <span class="kpi-num" data-count="+7000">0</span>
+              <span class="kpi-label">Usuarios</span>
+            </div>
+            <div class="kpi card breathe reveal">
+              <span class="kpi-num" data-count="+1.000.000">0</span>
+              <span class="kpi-label">Datos/Dia</span>
+            </div>
+            <div class="kpi card breathe reveal">
+              <span class="kpi-num" data-count="+1000000000">0</span>
+              <span class="kpi-label">Datos Recogidos</span>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#roadmap" class="btn btn-primary floating-cta">Ver Roadmap Partners</a>
+            <a href="#innovation" class="btn btn-secondary">Explorar Innovación</a>
+          </div>
+        </div>
+
+        <figure class="hero-media reveal">
+          <img src="./assets/PlanasaTech.png" alt="Plataforma tecnológica" loading="lazy" />
+        </figure>
+      </div>
+
+            <a class="scroll-cue" href="#roadmap" aria-label="Bajar a Roadmap">▼</a>
+    </section>
+
+    <!-- ROADMAP PARTNERS -->
+    <section id="roadmap" class="section">
+      <div class="pt-container">
+        <header class="section-head">
+          <h2>Roadmap para Partners</h2>
+          <p>El camino para unirse al ecosistema tecnológico de Planasa: desde el primer contacto hasta la colaboración activa</p>
+        </header>
+
+        <div class="timeline-container">
+          <!-- Paso 1 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <span class="timeline-number">1</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Presentación y Exposición de Proyectos</h3>
+              <p>El partner presenta su empresa, capacidades técnicas y experiencia a Planasa. En paralelo, Planasa expone los proyectos disponibles y da acceso al ecosistema de partners para elegir el proyecto de interés.</p>
+              <ul class="timeline-checklist">
+                <li>Presentación de empresa y portfolio del partner</li>
+                <li>Exposición de proyectos disponibles por Planasa</li>
+                <li>Acceso al ecosistema de partners</li>
+                <li>Selección de proyecto de interés</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <span class="timeline-number">2</span>
+            </div>
+            <div class="timeline-content">
+              <h3>PoC - Proof of Concept</h3>
+              <p class="timeline-duration">⏱️ Duración: 1-2 semanas</p>
+              <p>Se proporciona acceso a datos necesarios para desarrollar una Prueba de Concepto del proyecto elegido. Incluye subida de documentación y presentación de resultados.</p>
+              <ul class="timeline-checklist">
+                <li>Acceso a datos específicos del proyecto</li>
+                <li>Desarrollo de Proof of Concept</li>
+                <li>Subida de documentación técnica</li>
+                <li>Presentación de resultados</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <span class="timeline-number">3</span>
+            </div>
+            <div class="timeline-content">
+              <h3>MVP - Producto Mínimo Viable</h3>
+              <p class="timeline-duration">⏱️ Duración: 2-4 semanas</p>
+              <p>Si la PoC es satisfactoria, se aprueba un Producto Mínimo Viable con acceso completo a todos los datos sin restricciones.</p>
+              <ul class="timeline-checklist">
+                <li>Aprobación de PoC por Planasa</li>
+                <li>Acceso completo a datos sin restricciones</li>
+                <li>Desarrollo de MVP funcional</li>
+                <li>Entrega y presentación de resultados</li>
+              </ul>
+              <span class="timeline-badge badge-paid">Remunerado: 10k - 50k €</span>
+            </div>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <span class="timeline-number">4</span>
+            </div>
+            <div class="timeline-content">
+              <h3>Decisión y Adjudicación</h3>
+              <p>Planasa decide quién realizará el proyecto definitivo en base a la propuesta técnica y resultados del MVP. La decisión no se basará en el precio, sino en la calidad técnica y los resultados demostrados.</p>
+              <ul class="timeline-checklist">
+                <li>Evaluación de propuestas técnicas</li>
+                <li>Análisis de resultados del MVP</li>
+                <li>Adjudicación del proyecto</li>
+                <li>Contrato según caso de negocio</li>
+              </ul>
+              <span class="timeline-badge badge-paid">Remunerado: +50k € (Depende del caso de negocio)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INNOVATION -->
+    <section id="innovation" class="section alt">
+      <div class="pt-container">
+        <header class="section-head reveal">
+          <h2>Innovación</h2>
+          <p>Tecnología integral que impulsa la transformación digital de Planasa: desde operaciones de campo hasta infraestructura global, datos inteligentes y soporte continuo.</p>
+        </header>
+
+        <div class="cards-grid">
+          <!-- Operaciones Inteligentes -->
+          <article class="card glass reveal innovation-card" data-innovation="procesos" role="button" tabindex="0">
+            <img src="./assets/btn-apps-campo.png" alt="Operaciones Inteligentes" loading="lazy" />
+            <h3>Operaciones Inteligentes</h3>
+            <p>Automatización inteligente y aplicaciones en campo que optimizan operaciones agrícolas y mejoran la productividad.</p>
+            <div class="tech-tags">
+              <span class="tag">IoT</span>
+              <span class="tag">Power Apps</span>
+              <span class="tag">RPA</span>
+              <span class="tag">Edge Computing</span>
+              <span class="tag">Drones</span>
+              <span class="tag">Sensores</span>
+            </div>
+          </article>
+
+          <!-- Cloud & Conectividad -->
+          <article class="card glass reveal innovation-card" data-innovation="infra" role="button" tabindex="0">
+            <img src="./assets/cloud.png" alt="Cloud & Conectividad" loading="lazy" />
+            <h3>Cloud & Conectividad</h3>
+            <p>Plataforma híbrida robusta y escalable que garantiza conectividad global, seguridad y alta disponibilidad.</p>
+            <div class="tech-tags">
+              <span class="tag">Azure</span>
+              <span class="tag">Zero Trust</span>
+              <span class="tag">Starlink</span>
+              <span class="tag">Hybrid Cloud</span>
+              <span class="tag">VPN</span>
+              <span class="tag">Firewall</span>
+            </div>
+          </article>
+
+          <!-- Datos & Analytics -->
+          <article class="card glass reveal innovation-card" data-innovation="analytica" role="button" tabindex="0">
+            <img src="./assets/bi.png" alt="Datos & Analytics" loading="lazy" />
+            <h3>Datos & Analytics</h3>
+            <p>Inteligencia de negocio avanzada con visualización en tiempo real para decisiones basadas en datos estratégicos.</p>
+            <div class="tech-tags">
+              <span class="tag">Big Data</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Microsoft Fabric</span>
+              <span class="tag">Data Lake</span>
+              <span class="tag">JDE Edwards</span>
+              <span class="tag">ETL</span>
+            </div>
+          </article>
+
+          <!-- I+D+I -->
+          <article class="card glass reveal innovation-card" data-innovation="innovation" role="button" tabindex="0">
+            <img src="./assets/247.png" alt="I+D+I" loading="lazy" />
+            <h3>I+D+I</h3>
+            <p>Tecnologías emergentes y proyectos de I+D que impulsan la transformación digital y ventaja competitiva.</p>
+            <div class="tech-tags">
+              <span class="tag">IA Generativa</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Realidad Aumentada</span>
+              <span class="tag">Digital Twin</span>
+              <span class="tag">5G</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tarjeta de datos consolidada -->
+        <div class="digiops-stats card glass reveal">
+          <div class="digiops-stats-header">
+            <h3>Transformación Digital en Planasa</h3>
+            <p>Innovación tecnológica integral que impulsa la eficiencia, calidad y crecimiento en toda la organización</p>
+          </div>
+          <div class="digiops-stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" data-count="15">0</span>
+              <span class="stat-desc">Aplicaciones Desplegadas para el Campo</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="25">0</span>
+              <span class="stat-desc">Países conectados</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="+40">0</span>
+              <span class="stat-desc">Dashboards activos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="+3500">0</span>
+              <span class="stat-desc">Sensores IoT</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="24/7">0</span>
+              <span class="stat-desc">Soporte disponible</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-count="99.9%">0</span>
+              <span class="stat-desc">Disponibilidad global</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASOS DE USO -->
+    <section id="casos-uso" class="section">
+      <div class="pt-container">
+        <header class="section-head">
+          <h2>Casos de Uso</h2>
+          <p>Proyectos reales de transformación digital que generan impacto medible en sostenibilidad y eficiencia operativa</p>
+          <p class="ods-link">📊 Publicados en <a href="https://compactlink.pactomundial.org/plataforma-buenas-practicas-COMparte-buenas-practicas" target="_blank" rel="noopener noreferrer">Comparte Buenas Prácticas - Pacto Mundial</a></p>
+        </header>
+
+        <div class="use-cases-container">
+          <!-- Caso 1: IoT -->
+          <article class="use-case">
+            <div class="use-case-header">
+              <span class="use-case-icon">🌱</span>
+              <span class="use-case-badge">Medio Ambiente</span>
+            </div>
+            <h3>IoT: Clave para una Agricultura Sostenible</h3>
+            <p class="use-case-year">Desde 2021</p>
+            <p class="use-case-text">Planasa impulsa globalmente la producción responsable de plantas mediante tecnologías IoT aplicadas en cuatro verticales: <strong>invernadero, frío, campo abierto y riego</strong>. La monitorización en tiempo real optimiza el manejo integral de recursos.</p>
+            
+            <div class="use-case-metrics">
+              <div class="metric">
+                <strong>-30%</strong>
+                <span>Consumo de agua y energía</span>
+              </div>
+              <div class="metric">
+                <strong>-40%</strong>
+                <span>Uso de agroquímicos</span>
+              </div>
+            </div>
+            
+            <div class="use-case-tags">
+              <span>IoT</span>
+              <span>Sostenibilidad</span>
+              <span>Innovación</span>
+              <div class="ods-separator"></div>
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf9.png" alt="ODS 9: Industria, Innovación e Infraestructura">
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf12.png" alt="ODS 12: Producción y Consumo Responsables">
+            </div>
+          </article>
+
+          <!-- Caso 2: Machine Learning -->
+          <article class="use-case">
+            <div class="use-case-header">
+              <span class="use-case-icon">🤖</span>
+              <span class="use-case-badge badge-blue">Innovación</span>
+            </div>
+            <h3>Machine Learning: Predicción de Producción Sostenible</h3>
+            <p class="use-case-year">Desde 2023</p>
+            <p class="use-case-text">Modelos de predicción basados en <strong>IA para invernaderos</strong> que optimizan la eficiencia operativa. La anticipación de incidencias minimiza el uso de recursos naturales y reduce el desperdicio alimentario.</p>
+            
+            <div class="use-case-metrics">
+              <div class="metric">
+                <strong>-20%</strong>
+                <span>Consumo energético</span>
+              </div>
+              <div class="metric">
+                <strong>-30%</strong>
+                <span>Residuos (Zero Waste)</span>
+              </div>
+              <div class="metric">
+                <strong>-23%</strong>
+                <span>Agua y fertilizantes</span>
+              </div>
+            </div>
+            
+            <div class="use-case-tags">
+              <span>Machine Learning</span>
+              <span>IA</span>
+              <span>Zero Waste</span>
+              <div class="ods-separator"></div>
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf9.png" alt="ODS 9: Industria, Innovación e Infraestructura">
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf12.png" alt="ODS 12: Producción y Consumo Responsables">
+            </div>
+          </article>
+
+          <!-- Caso 3: Tecnología Satelital -->
+          <article class="use-case">
+            <div class="use-case-header">
+              <span class="use-case-icon">🛰️</span>
+              <span class="use-case-badge badge-blue">Innovación</span>
+            </div>
+            <h3>Tecnología Satelital y Drones para Agricultura de Precisión</h3>
+            <p class="use-case-year">Desde 2022</p>
+            <p class="use-case-text">Imágenes satelitales de <strong>alta resolución y drones</strong> integrados con infraestructura IoT. Permite análisis en tiempo real, detección temprana de plagas y toma de decisiones agronómicas precisas.</p>
+            
+            <div class="use-case-metrics">
+              <div class="metric">
+                <strong>-14%</strong>
+                <span>Agua y energía</span>
+              </div>
+              <div class="metric">
+                <strong>+15%</strong>
+                <span>Productividad</span>
+              </div>
+              <div class="metric">
+                <strong>-25%</strong>
+                <span>Agroquímicos</span>
+              </div>
+            </div>
+            
+            <div class="use-case-tags">
+              <span>Satelital</span>
+              <span>Drones</span>
+              <span>IoT</span>
+              <div class="ods-separator"></div>
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf9.png" alt="ODS 9: Industria, Innovación e Infraestructura">
+              <img src="https://compactlink.pactomundial.org/app/4a5eab2e80b55d087f0b22ccdab851bfb882170d06b9ff4d6c642af7703e7f0395f3acc8e8914eeebf54bbb953988e9c2cb921a3f434226a12231dc71033fc862c2b32f715501554364475/imgs/cf12.png" alt="ODS 12: Producción y Consumo Responsables">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners" class="section">
+      <div class="pt-container">
+        <header class="section-head">
+          <h2>Nuestros Partners Estratégicos</h2>
+          <p>Colaboramos con líderes tecnológicos globales para impulsar la transformación digital de Planasa</p>
+        </header>
+
+        <div class="partners-gallery">
+          <!-- Partners Tecnológicos -->
+          <div class="partner-category">
+            <h4 class="category-title">
+              <span class="category-icon">🔷</span>
+              Tecnología e Infraestructura
+            </h4>
+            <div class="partners-grid">
+              <a class="partner-card" href="https://www.microsoft.com/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/microsoft.png" alt="Microsoft" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Microsoft</span>
+                  <span class="partner-tag">Cloud</span>
+                </div>
+              </a>
+              <a class="partner-card" href="https://www.vodafone.com/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/Vodafone.webp" alt="Vodafone" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Vodafone</span>
+                  <span class="partner-tag">Conectividad</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Partners de Desarrollo -->
+          <div class="partner-category">
+            <h4 class="category-title">
+              <span class="category-icon">💻</span>
+              Desarrollo e Integración
+            </h4>
+            <div class="partners-grid">
+              <a class="partner-card" href="https://www.hiberus.com/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/Hiberus.png" alt="Hiberus" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Hiberus</span>
+                  <span class="partner-tag">IA</span>
+                </div>
+              </a>
+              <a class="partner-card" href="https://www.onegolive.com/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/GoLive.png" alt="GOLIVE" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">GOLIVE</span>
+                  <span class="partner-tag">Desarrollo y ERP</span>
+                </div>
+              </a>
+              <a class="partner-card" href="https://tecnipesa.com/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/Tecnipesa.webp" alt="Tecnipesa" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Tecnipesa</span>
+                  <span class="partner-tag">Procesos de Impresión</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Partners Agro-tech -->
+          <div class="partner-category">
+            <h4 class="category-title">
+              <span class="category-icon">🌱</span>
+              Agro-Tech e IoT
+            </h4>
+            <div class="partners-grid">
+              <a class="partner-card" href="https://qampo.es/" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/Qampo-logo.png" alt="Qampo" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Qampo</span>
+                  <span class="partner-tag">IoT Agrícola</span>
+                </div>
+              </a>
+              <a class="partner-card" href="#" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/BarTender.png" alt="Seagull" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Seagull</span>
+                  <span class="partner-tag">Procesos de Impresión</span>
+                </div>
+              </a>
+                            <a class="partner-card" href="#" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/Zebra.png" alt="Seagull" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">Zebra</span>
+                  <span class="partner-tag">Procesos de Impresión</span>
+                </div>
+              </a>
+              </a>
+                            <a class="partner-card" href="#" target="_blank" rel="noopener noreferrer">
+                <div class="partner-logo-wrapper">
+                  <img src="./assets/hispatec.png" alt="Seagull" loading="lazy" />
+                </div>
+                <div class="partner-info">
+                  <span class="partner-name">hispatec</span>
+                  <span class="partner-tag">Trazabilidad en la cadena de frío</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Innovation -->
+  <div id="innovation-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true" hidden>
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+      <div id="modal-body">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Fotos y otros son orientativos, creados a través de IA.</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Cargar header público
+    fetch('/components/header-public.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('header-placeholder').innerHTML = html;
+        // Inicializar drawer móvil
+        const menuBtn = document.getElementById('pt-menu-btn');
+        const drawer = document.getElementById('pt-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', !expanded);
+          drawer.hidden = expanded;
+        });
+      });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

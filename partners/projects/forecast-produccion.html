@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planasa Tech — Forecast de producción</title>
+  <meta name="description" content="Forecast de producción: modelos de Machine Learning para predecir rendimiento en viveros e invernaderos." />
+  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="/components/header.css" />
+  <link rel="icon" href="/assets/PlanasaHoja.png" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Header para área de proveedores -->
+  <header class="pt-header sticky" role="banner">
+    <div class="pt-container pt-header-inner">
+      <a href="/index.html" class="pt-brand" aria-label="Planasa Tech, ir al inicio">
+        <img src="/assets/PlanasaDigitalLogo.png" alt="Planasa Tech" loading="eager" />
+      </a>
+
+      <nav class="pt-nav-desktop" aria-label="Navegación principal">
+        <a href="/partners/projectplanner-partner.html" class="pt-nav-link">Project Planner</a>
+        
+        <div class="pt-user">
+          <button id="profile-menu-btn"
+                  class="profile-btn"
+                  aria-label="Abrir menú de perfil"
+                  aria-haspopup="menu"
+                  aria-controls="profile-menu"
+                  aria-expanded="false">
+            <img src="/assets/avatar.png" alt="Perfil" />
+          </button>
+
+          <ul id="profile-menu" class="profile-menu" role="menu" aria-labelledby="profile-menu-btn" hidden>
+            <li role="none"><a role="menuitem" href="/partners/profile/profile.html" tabindex="-1">Ver perfil</a></li>
+            <li role="none"><a role="menuitem" href="#" id="logout-btn" tabindex="-1">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <button id="pt-menu-btn" class="pt-menu-btn" aria-label="Abrir menú" aria-controls="pt-drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Drawer móvil -->
+    <nav id="pt-drawer" class="pt-drawer" aria-label="Menú móvil" hidden>
+      <a class="pt-drawer-link" href="/partners/projectplanner-partner.html">Project Planner</a>
+      <a class="pt-drawer-link" href="/partners/profile/profile.html">Ver perfil</a>
+      <a class="pt-drawer-link" href="#" id="logout-btn-mobile">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Descripción del Proyecto -->
+    <section class="section">
+      <div class="pt-container">
+        <div class="card glass project-description">
+          <h2>Forecast de producción</h2>
+          <p>Desarrollo de modelos de <strong>predicción de producción</strong> basados en Machine Learning para anticipar la oferta semanal/mensual de plantas y optimizar la planificación operativa.</p>
+          <p style="margin-top:1rem;line-height:1.7">El sistema combina <strong>datos históricos de producción</strong> con <strong>variables ambientales, fenológicas y operativas</strong> (temperaturas, radiación, riego, variedades, lotes) para estimar rendimientos, con backtesting y métricas explicables.</p>
+
+          <h3>Objetivos</h3>
+          <ul class="objectives-list">
+            <li><strong>Planificación precisa:</strong> Reducir desviaciones entre previsto y real mediante modelos supervisados.</li>
+            <li><strong>Optimización de recursos:</strong> Alinear mano de obra, logística y capacidad de cámara con la demanda prevista.</li>
+            <li><strong>Alertas tempranas:</strong> Detectar anomalías en el rendimiento respecto a la estacionalidad y el histórico.</li>
+            <li><strong>Explicabilidad:</strong> Aportar variables clave que explican las predicciones (SHAP/feature importance).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline del Proyecto -->
+    <section class="section roadmap-section">
+      <div class="pt-container">
+        <h2 class="section-title">Timeline del Proyecto</h2>
+        <p class="section-subtitle">Fases del proyecto y gestión documental</p>
+
+        <div class="roadmap-accordion" id="roadmap-accordion">
+          <!-- Presentación -->
+          <details class="roadmap-item completed" open>
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 1</span>
+                <h3 class="roadmap-title">Presentación y alcance</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Revisión de objetivos, datos disponibles y definición de KPIs del forecast.</p>
+              <ul class="roadmap-features">
+                <li>Inventario de fuentes de datos y calidad</li>
+                <li>Definición de horizonte (semanal/mensual) y granularidad</li>
+                <li>KPI: MAPE, RMSE, WAPE; backtesting</li>
+                <li>Acuerdos de colaboración y seguridad</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">2 archivos</span>
+                <button class="btn-upload-phase" data-phase="presentacion" disabled title="Proyecto completado - Subida deshabilitada">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Subir Archivo
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <!-- PoC -->
+          <details class="roadmap-item completed">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 2</span>
+                <h3 class="roadmap-title">PoC - Modelos base</h3>
+              </div>
+              <span class="roadmap-status">Completado</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Línea base con ARIMA/Prophet y modelos ML (XGBoost, LGBM) por variedad y ubicación.</p>
+              <ul class="roadmap-features">
+                <li>Validación temporal con ventanas deslizantes</li>
+                <li>Feature engineering: clima, manejo, calendario y eventos</li>
+                <li>Benchmarks con métricas comparables</li>
+                <li>Panel de resultados y explicabilidad</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">3 archivos</span>
+                <button class="btn-upload-phase" data-phase="poc" disabled title="Fase cerrada - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- MVP -->
+          <details class="roadmap-item in-progress">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12l2-2 4 4 8-8 2 2-10 10-6-6z"></path>
+                </svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 3</span>
+                <h3 class="roadmap-title">MVP - Integración y despliegue</h3>
+              </div>
+              <span class="roadmap-status">En progreso</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Automatización de pipelines, orquestación y entrega de pronósticos a negocio.</p>
+              <ul class="roadmap-features">
+                <li>Ingesta y limpieza incremental</li>
+                <li>Retrain programado y monitorización de deriva</li>
+                <li>API/serving o batch a data warehouse</li>
+                <li>Validaciones de negocio y alertas</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">—</span>
+                <button class="btn-upload-phase" data-phase="mvp" disabled title="En progreso - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Adjudicación -->
+          <details class="roadmap-item">
+            <summary>
+              <div class="roadmap-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"></path>
+                </svg>
+              </div>
+              <div class="summary-main">
+                <span class="roadmap-number">Paso 4</span>
+                <h3 class="roadmap-title">Decisión y adjudicación</h3>
+              </div>
+              <span class="roadmap-status">Pendiente</span>
+            </summary>
+            <div class="roadmap-panel">
+              <p class="roadmap-description">Cierre de proyecto, retro y decisión de escalado.</p>
+              <ul class="roadmap-features">
+                <li>Informe final y resultados</li>
+                <li>Lecciones aprendidas</li>
+                <li>Plan de escalado y mantenimiento</li>
+              </ul>
+              <div class="phase-files">
+                <span class="files-count">—</span>
+                <button class="btn-upload-phase" data-phase="adjudicacion" disabled title="Pendiente - Subida deshabilitada">Subir Archivo</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentación -->
+    <section class="section">
+      <div class="pt-container">
+        <div class="card glass">
+          <div class="card-header">
+            <h2 id="history-title">Documentos y Recursos</h2>
+            <div class="doc-filters">
+              <label for="history-phase-filter">Filtrar por fase:</label>
+              <select id="history-phase-filter">
+                <option value="all">Todas</option>
+                <option value="presentacion">Presentación</option>
+                <option value="poc">PoC</option>
+                <option value="mvp">MVP</option>
+                <option value="adjudicacion">Adjudicación</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="pt-table">
+              <thead>
+                <tr>
+                  <th>Fase</th>
+                  <th>Documento</th>
+                  <th>Tamaño</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="hist-tbody">
+                <tr class="hist-row" data-phase="presentacion">
+                  <td><span class="phase-badge presentacion">Presentación</span></td>
+                  <td>01_Acuerdo_Alcance.pdf</td>
+                  <td>320 KB</td>
+                  <td>2025-01-22</td>
+                  <td><div class="row-actions"><button disabled>Descargar</button></div></td>
+                </tr>
+                <tr class="hist-row" data-phase="poc">
+                  <td><span class="phase-badge poc">PoC</span></td>
+                  <td>02_Resultados_Base.xlsx</td>
+                  <td>88 KB</td>
+                  <td>2025-03-15</td>
+                  <td><div class="row-actions"><button disabled>Descargar</button></div></td>
+                </tr>
+                <tr class="hist-row" data-phase="poc">
+                  <td><span class="phase-badge poc">PoC</span></td>
+                  <td>03_Informe_PoC.pdf</td>
+                  <td>540 KB</td>
+                  <td>2025-04-10</td>
+                  <td><div class="row-actions"><button disabled>Descargar</button></div></td>
+                </tr>
+                <tr class="hist-row" data-phase="mvp">
+                  <td><span class="phase-badge mvp">MVP</span></td>
+                  <td>04_Plan_MVP.md</td>
+                  <td>12 KB</td>
+                  <td>2025-09-01</td>
+                  <td><div class="row-actions"><button disabled>Descargar</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="pt-container">
+      <p>© Planasa Tech — Portal de Proveedores</p>
+      <nav class="footer-nav" aria-label="Legal">
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="project.js"></script>
+</body>
+</html>
